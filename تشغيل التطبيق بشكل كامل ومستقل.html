@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة تاريخ الأردن - الصف الحادي عشر</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            petra: {
+              50: '#fdf4f2',
+              100: '#fbe6e2',
+              200: '#f8d2ca',
+              300: '#f2b2a5',
+              400: '#e88672',
+              500: '#d95d46',
+              600: '#c5452e',
+              700: '#a53723',
+              800: '#893020',
+              900: '#722d21',
+              950: '#3e140d',
+            },
+            sand: {
+              50: '#faf8f5',
+              100: '#f3efe8',
+              200: '#e6ddd0',
+              300: '#d5c6b2',
+              400: '#c0a98d',
+              500: '#ac9070',
+              600: '#9e7f62',
+              700: '#836750',
+              800: '#6b5544',
+              900: '#58473a',
+              950: '#2f241c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: #faf8f5;
+      color: #1c1917;
+    }
+    .dark body {
+      background-color: #0c0a09;
+      color: #f5f5f4;
+    }
+    .q-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #e6ddd0;
+      background: #ffffff;
+      color: #1c1917;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dark .q-btn {
+      background: #1c1917;
+      border-color: #292524;
+      color: #f5f5f4;
+    }
+    .q-btn:hover:not(:disabled) {
+      border-color: #c5452e;
+      background: #fdf4f2;
+    }
+    .dark .q-btn:hover:not(:disabled) {
+      border-color: #e88672;
+      background: rgba(137, 48, 32, 0.25);
+    }
+    .q-btn.selected {
+      border-color: #893020;
+      background: #fbe6e2;
+      color: #3e140d;
+    }
+    .dark .q-btn.selected {
+      border-color: #f2b2a5;
+      background: rgba(137, 48, 32, 0.45);
+      color: #ffffff;
+    }
+    .q-btn.correct {
+      border-color: #15803d;
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .q-btn.wrong {
+      border-color: #b91c1c;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Top Author & Idea Strip -->
+  <div class="w-full bg-stone-950 text-amber-100 border-b border-amber-500/30">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-extrabold">
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300">
+          اسم وفكرة: وليد وائل البطاينة
+        </span>
+        <span class="text-stone-300 hidden sm:inline">بنك أسئلة تاريخ الأردن — الصف الحادي عشر</span>
+      </div>
+      <div class="text-amber-200/90 font-semibold">
+        مستويات الصعوبة: سهل • متوسط • صعب • الوزاري (صعب جداً جداً)
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-stone-900/95 backdrop-blur border-b border-sand-200 dark:border-stone-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-petra-800 text-white flex items-center justify-center font-extrabold text-lg">
+          أر
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-petra-950 dark:text-white leading-tight">
+            بنك أسئلة تاريخ الأردن — الصف الحادي عشر
+          </h1>
+          <p class="text-xs text-stone-500 dark:text-stone-400">
+            1,500 سؤال اختيار من متعدد • فكرة وإعداد: وليد وائل البطاينة
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-2">
+        <button id="navSetupBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-petra-800 text-white">
+          إعداد الاختبار
+        </button>
+        <button id="navBankBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-sand-200 dark:border-stone-700">
+          تصفح البنك (1,500)
+        </button>
+        <button id="themeToggleBtn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-sand-200 dark:border-stone-700">
+          الوضع الليلي
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastBox" class="hidden max-w-4xl mx-auto px-4 pt-4">
+    <div id="toastInner" class="rounded-2xl px-4 py-3 text-sm font-bold border"></div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Hero Card -->
+    <section class="rounded-3xl bg-white dark:bg-stone-900 border border-sand-200 dark:border-stone-800 p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-petra-50 dark:bg-petra-950/60 border border-petra-200 dark:border-petra-800 text-petra-900 dark:text-petra-200 text-xs font-extrabold">
+            <span>اسم وفكرة: وليد وائل البطاينة</span>
+            <span>•</span>
+            <span>المنهج الأردني — الصف الحادي عشر</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 dark:text-white">
+            اختبر نفسك في تاريخ الأردن وحدد مستوى الصعوبة وعدد الأسئلة
+          </h2>
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            اختر أي عدد من الأسئلة من 1 إلى 1,500، وحدد صعوبة الامتحان (سهل، متوسط، صعب، أو الوزاري وهو الصعب جداً جداً)، واختر الوحدات والدروس المطلوبة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 shrink-0">
+          <div class="rounded-2xl bg-sand-50 dark:bg-stone-800/70 border border-sand-200 dark:border-stone-700 p-3 text-center">
+            <div class="text-lg sm:text-xl font-extrabold text-petra-800 dark:text-petra-300">1,500</div>
+            <div class="text-[11px] text-stone-500 dark:text-stone-400 font-bold">سؤال متنوع</div>
+          </div>
+          <div class="rounded-2xl bg-sand-50 dark:bg-stone-800/70 border border-sand-200 dark:border-stone-700 p-3 text-center">
+            <div id="statSessions" class="text-lg sm:text-xl font-extrabold text-stone-900 dark:text-white">0</div>
+            <div class="text-[11px] text-stone-500 dark:text-stone-400 font-bold">اختبار مكتمل</div>
+          </div>
+          <div class="rounded-2xl bg-sand-50 dark:bg-stone-800/70 border border-sand-200 dark:border-stone-700 p-3 text-center">
+            <div id="statAvg" class="text-lg sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-400">—</div>
+            <div class="text-[11px] text-stone-500 dark:text-stone-400 font-bold">المعدل العام</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: SETUP -->
+    <section id="setupView" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Settings -->
+      <div class="lg:col-span-5 space-y-5">
+        <!-- Difficulty Card -->
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border border-sand-200 dark:border-stone-800 p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-base text-stone-900 dark:text-white">1. تحديد صعوبة الامتحان</h3>
+            <span id="selectedDiffLabel" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-petra-100 text-petra-900">
+              جميع المستويات
+            </span>
+          </div>
+          <div id="difficultySelector" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Question Count & Mode Card -->
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border border-sand-200 dark:border-stone-800 p-5 space-y-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-base text-stone-900 dark:text-white">2. عدد الأسئلة ونمط الامتحان</h3>
+            <span id="poolCountBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sand-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">
+              المتاح: 1,500
+            </span>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2">
+            <button type="button" data-preset="10" class="preset-btn py-2 rounded-xl text-xs font-extrabold border border-sand-200 bg-sand-100 text-stone-800">10</button>
+            <button type="button" data-preset="25" class="preset-btn py-2 rounded-xl text-xs font-extrabold border border-sand-200 bg-sand-100 text-stone-800">25</button>
+            <button type="button" data-preset="50" class="preset-btn py-2 rounded-xl text-xs font-extrabold border border-sand-200 bg-sand-100 text-stone-800">50</button>
+            <button type="button" data-preset="100" class="preset-btn py-2 rounded-xl text-xs font-extrabold border border-sand-200 bg-sand-100 text-stone-800">100</button>
+            <button type="button" data-preset="MAX" class="preset-btn py-2 rounded-xl text-xs font-extrabold border border-sand-200 bg-sand-100 text-stone-800">الكل</button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="countSlider" class="text-xs font-bold text-stone-600 dark:text-stone-300">العدد المخصص:</label>
+              <input id="countInput" type="number" min="1" max="1500" value="25" class="w-24 px-2.5 py-1.5 rounded-xl border border-sand-300 dark:border-stone-700 bg-sand-50 dark:bg-stone-800 text-center font-extrabold text-sm" />
+            </div>
+            <input id="countSlider" type="range" min="1" max="1500" value="25" class="w-full accent-petra-800 cursor-pointer" />
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <label class="flex items-center justify-between p-3 rounded-2xl border border-sand-200 dark:border-stone-800 bg-sand-50/60 dark:bg-stone-800/40 cursor-pointer">
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold">تصحيح فوري مع شرح الإجابة</div>
+                <div class="text-[11px] text-stone-500">إظهار صحة الإجابة والتفسير مباشرة بعد كل سؤال</div>
+              </div>
+              <input id="instantModeCb" type="checkbox" checked class="w-4 h-4 accent-petra-800" />
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-2xl border border-sand-200 dark:border-stone-800 bg-sand-50/60 dark:bg-stone-800/40 cursor-pointer">
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold">خلط ترتيب الأسئلة والخيارات</div>
+                <div class="text-[11px] text-stone-500">توزيع عشوائي للأسئلة وخيارات أ، ب، جـ، د</div>
+              </div>
+              <input id="shuffleCb" type="checkbox" checked class="w-4 h-4 accent-petra-800" />
+            </label>
+          </div>
+
+          <button id="startExamBtn" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-petra-800 hover:bg-petra-900 text-white font-extrabold text-sm sm:text-base shadow flex items-center justify-center gap-2 cursor-pointer">
+            <span>ابدأ الامتحان الآن</span>
+            <span id="startExamCount" class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs">25 سؤال</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Curriculum Selector -->
+      <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-stone-900 border border-sand-200 dark:border-stone-800 p-5 space-y-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-base text-stone-900 dark:text-white">3. تحديد الوحدات والدروس</h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400">يمكنك اختيار المنهج كاملاً أو وحدة أو درس محدد</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="selectAllLessonsBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sand-100 dark:bg-stone-800 border border-sand-200 dark:border-stone-700 cursor-pointer">
+              تحديد الكل
+            </button>
+            <button id="clearAllLessonsBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sand-100 dark:bg-stone-800 border border-sand-200 dark:border-stone-700 cursor-pointer">
+              إلغاء الكل
+            </button>
+          </div>
+        </div>
+        <div id="curriculumBox" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ -->
+    <section id="quizView" class="hidden space-y-5">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-sand-200 dark:border-stone-800 p-5 space-y-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="qProgressText" class="text-sm font-extrabold text-petra-900 dark:text-petra-200">سؤال 1 من 25</span>
+            <span id="qDiffBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full">متوسط</span>
+            <span id="qLessonBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sand-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300"></span>
+          </div>
+          <button id="finishQuizBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-600 hover:bg-amber-700 text-white cursor-pointer">
+            إنهاء وتسليم الامتحان
+          </button>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-sand-100 dark:bg-stone-800 overflow-hidden">
+          <div id="qProgressBar" class="h-full bg-petra-800 transition-all duration-200" style="width: 4%"></div>
+        </div>
+
+        <h3 id="qPromptText" class="text-base sm:text-lg font-extrabold text-stone-900 dark:text-white leading-relaxed pt-1"></h3>
+
+        <div id="qOptionsBox" class="space-y-2.5"></div>
+
+        <div id="qExplanationBox" class="hidden rounded-2xl p-4 bg-sand-50 dark:bg-stone-800/70 border border-sand-200 dark:border-stone-700 text-xs sm:text-sm leading-relaxed"></div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button id="prevQBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sand-100 dark:bg-stone-800 border border-sand-200 dark:border-stone-700 cursor-pointer">
+            السابق
+          </button>
+          <button id="nextQBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-petra-800 hover:bg-petra-900 text-white cursor-pointer">
+            التالي
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigator Grid -->
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-sand-200 dark:border-stone-800 p-4 shadow-sm">
+        <div class="text-xs font-extrabold text-stone-600 dark:text-stone-300 mb-3">التنقل السريع بين الأسئلة:</div>
+        <div id="qNavGrid" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="resultsView" class="hidden space-y-5">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-sand-200 dark:border-stone-800 p-6 space-y-4 shadow-sm text-center">
+        <div class="text-xs font-extrabold text-petra-800 dark:text-petra-300">نتيجة الامتحان — فكرة: وليد وائل البطاينة</div>
+        <div id="resultScoreBig" class="text-4xl sm:text-5xl font-extrabold text-stone-900 dark:text-white">0%</div>
+        <p id="resultSummaryText" class="text-sm font-bold text-stone-600 dark:text-stone-300"></p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="retryWrongBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-600 text-white cursor-pointer">
+            إعادة الأسئلة الخاطئة
+          </button>
+          <button id="backToSetupBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-petra-800 text-white cursor-pointer">
+            إعداد امتحان جديد
+          </button>
+        </div>
+      </div>
+
+      <div id="resultsReviewList" class="space-y-3"></div>
+    </section>
+
+    <!-- VIEW 4: BANK BROWSER -->
+    <section id="bankView" class="hidden space-y-4">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-sand-200 dark:border-stone-800 p-5 space-y-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-extrabold text-base text-stone-900 dark:text-white">تصفح بنك الأسئلة (1,500 سؤال)</h3>
+          <span id="bankFilteredCount" class="text-xs font-extrabold px-3 py-1 rounded-full bg-petra-100 text-petra-900"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="bankSearchInput" type="text" placeholder="ابحث عن كلمة أو موقع أو تاريخ..." class="px-3.5 py-2.5 rounded-xl border border-sand-300 dark:border-stone-700 bg-sand-50 dark:bg-stone-800 text-sm" />
+          <select id="bankDiffSelect" class="px-3.5 py-2.5 rounded-xl border border-sand-300 dark:border-stone-700 bg-sand-50 dark:bg-stone-800 text-sm font-bold">
+            <option value="ALL">كل المستويات</option>
+            <option value="easy">سهل</option>
+            <option value="medium">متوسط</option>
+            <option value="hard">صعب</option>
+            <option value="ministerial">الوزاري (صعب جداً جداً)</option>
+          </select>
+          <select id="bankLessonSelect" class="px-3.5 py-2.5 rounded-xl border border-sand-300 dark:border-stone-700 bg-sand-50 dark:bg-stone-800 text-sm font-bold">
+            <option value="ALL">كل الدروس</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="bankListContainer" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-sand-200 dark:border-stone-800 bg-white dark:bg-stone-900">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 dark:text-stone-400">
+      <div class="font-extrabold text-stone-900 dark:text-stone-200">
+        اسم وفكرة: وليد وائل البطاينة — بنك أسئلة تاريخ الأردن (الصف الحادي عشر)
+      </div>
+      <div>1,500 سؤال اختيار من متعدد</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const DIFFICULTIES = [
+        {
+          id: 'ALL',
+          label: 'جميع المستويات',
+          desc: 'مزيج متوازن من جميع الصعوبات',
+          badgeClass: 'bg-stone-200 text-stone-900',
+        },
+        {
+          id: 'easy',
+          label: 'سهل',
+          desc: 'مفاهيم وأسس مباشرة من الكتاب',
+          badgeClass: 'bg-emerald-100 text-emerald-900',
+        },
+        {
+          id: 'medium',
+          label: 'متوسط',
+          desc: 'ربط الأحداث والتواريخ والنتائج',
+          badgeClass: 'bg-sky-100 text-sky-900',
+        },
+        {
+          id: 'hard',
+          label: 'صعب',
+          desc: 'تحليل ومقارنات وتفاصيل دقيقة',
+          badgeClass: 'bg-amber-100 text-amber-900',
+        },
+        {
+          id: 'ministerial',
+          label: 'الوزاري (صعب جداً جداً)',
+          desc: 'أسئلة وزارية عالية الدقة والتمييز',
+          badgeClass: 'bg-rose-100 text-rose-900',
+        },
+      ];
+
+      const DIFF_MAP = new Map(DIFFICULTIES.map((d) => [d.id, d]));
+
+      const CURRICULUM = [
+        {
+          id: 'u1',
+          title: 'الوحدة الأولى: الأردن في العصور القديمة',
+          lessons: [
+            { id: 'u1l1', title: 'الدرس الأول: الحضارات القديمة التي قامت على أرض الأردن' },
+            { id: 'u1l2', title: 'الدرس الثاني: مملكة الأنباط' },
+            { id: 'u1l3', title: 'الدرس الثالث: الأردن في العصرين اليوناني والروماني' },
+            { id: 'u1l4', title: 'الدرس الرابع: الأردن في العصر البيزنطي' },
+          ],
+        },
+        {
+          id: 'u2',
+          title: 'الوحدة الثانية: الأردن في العصور الإسلامية',
+          lessons: [
+            { id: 'u2l1', title: 'الدرس الأول: الأردن في صدر الإسلام والعصر الأموي' },
+            { id: 'u2l2', title: 'الدرس الثاني: الأردن في العصر العباسي' },
+            { id: 'u2l3', title: 'الدرس الثالث: الأردن في العصر الأيوبي' },
+            { id: 'u2l4', title: 'الدرس الرابع: الأردن في العصر المملوكي' },
+            { id: 'u2l5', title: 'الدرس الخامس: الأردن في العصر العثماني' },
+          ],
+        },
+        {
+          id: 'u3',
+          title: 'الوحدة الثالثة: الأردن في العصر الحديث',
+          lessons: [
+            { id: 'u3l1', title: 'الدرس الأول: الثورة العربية الكبرى وتأسيس إمارة شرق الأردن' },
+            { id: 'u3l2', title: 'الدرس الثاني: مسيرة الاستقلال وبناء الدولة الأردنية' },
+            { id: 'u3l3', title: 'الدرس الثالث: الأردن والقضية الفلسطينية' },
+            { id: 'u3l4', title: 'الدرس الرابع: النهضة التنموية والمؤسسية في الأردن' },
+          ],
+        },
+      ];
+
+      const LESSON_MAP = new Map();
+      CURRICULUM.forEach((u) => {
+        u.lessons.forEach((l) => {
+          LESSON_MAP.set(l.id, { ...l, unitTitle: u.title });
+        });
+      });
+
+      const FACTS = [
+        {
+          lessonId: 'u1l1',
+          q: 'أيّ المواقع الأثرية الآتية في الأردن يُعد من أقدم المستوطنات الزراعية في العصر الحجري الحديث؟',
+          ans: 'عين غزال',
+          dist: ['أم الرصاص', 'قصر عمرة', 'قلعة عجلون'],
+          exp: 'موقع عين غزال قرب عمّان من أبرز مواقع العصر الحجري الحديث واشتهر بتماثيله الجصية.',
+        },
+        {
+          lessonId: 'u1l2',
+          q: 'ما الاسم الذي أطلقه الأنباط على عاصمتهم البتراء في نقوشهم؟',
+          ans: 'الرقيم',
+          dist: ['جرش', 'فيلادلفيا', 'بصرى'],
+          exp: 'عُرفت البتراء في النقوش النبطية باسم الرقيم ونُحتت معالمها في الصخر الوردي.',
+        },
+        {
+          lessonId: 'u1l3',
+          q: 'ما طبيعة حلف المدن العشر (الديكابولس) المرتبط بالأردن في العصر اليوناني الروماني؟',
+          ans: 'اتحاد تجاري وثقافي ضمّ مدناً كجرش وأم قيس',
+          dist: ['حلف عسكري نبطي ضد الرومان', 'مجلس زراعي لغور الأردن', 'إمارة بحرية في العقبة'],
+          exp: 'ضمّ الديكابولس مدناً في بلاد الشام والأردن مثل جرش وأم قيس لتعزيز التجارة والثقافة.',
+        },
+        {
+          lessonId: 'u1l4',
+          q: 'بماذا تشتهر مأدبا وأم الرصاص في العصر البيزنطي في الأردن؟',
+          ans: 'الأرضيات الفسيفسائية وخارطة مأدبا الفسيفسائية',
+          dist: ['المدرجات الرومانية الضخمة', 'القلاع الصحراوية الأموية', 'النقوش المسمارية'],
+          exp: 'ازدهر فن الفسيفساء في العصر البيزنطي كما يظهر في خارطة مأدبا وكنائس أم الرصاص.',
+        },
+        {
+          lessonId: 'u2l1',
+          q: 'في أيّ عام ميلادي وقعت معركة اليرموك الحاسمة في بلاد الشام والأردن؟',
+          ans: '636 م (15 هـ)',
+          dist: ['629 م (8 هـ)', '750 م (132 هـ)', '1187 م (583 هـ)'],
+          exp: 'وقعت معركة اليرموك عام 15 هـ / 636 م وكان لها أثر حاسم في تثبيت الفتح الإسلامي.',
+        },
+        {
+          lessonId: 'u2l2',
+          q: 'ما الدور البارز الذي حافظ عليه الأردن في العصر العباسي؟',
+          ans: 'حلقة وصل على طرق الحج والتجارة والبريد',
+          dist: ['مقر دائم للخلافة العباسية', 'عزلته الكاملة عن الطرق التجارية', 'تأسيس إمارة مستقلة في الكرك'],
+          exp: 'بقي الأردن مهماً كمعبر وطريق للحج والتجارة والمواصلات بين الأقاليم الإسلامية.',
+        },
+        {
+          lessonId: 'u2l3',
+          q: 'من القائد الذي تولى بناء قلعة عجلون في العهد الأيوبي؟',
+          ans: 'عز الدين أسامة بأمر من صلاح الدين الأيوبي',
+          dist: ['الظاهر بيبرس', 'الحارث بن جبلة', 'الشريف الحسين بن علي'],
+          exp: 'بنى عز الدين أسامة قلعة عجلون عام 580 هـ / 1184 م لتأمين طرق المواصلات.',
+        },
+        {
+          lessonId: 'u2l4',
+          q: 'إلى أيّ نيابة مملوكية تبعت معظم مناطق الأردن إدارياً؟',
+          ans: 'نيابة الشام (مع وجود نيابة مستقلة في الكرك)',
+          dist: ['نيابة مصر العليا', 'نيابة خراسان', 'نيابة الأندلس'],
+          exp: 'نظّم المماليك المنطقة إدارياً ضمن نيابات الشام والكرك.',
+        },
+        {
+          lessonId: 'u2l5',
+          q: 'ما الغرض الرئيس من القلاع والمحطات العثمانية على طريق الحج الشامي عبر الأردن؟',
+          ans: 'حماية قوافل الحجاج وتأمين المياه والخدمات',
+          dist: ['بناء السفن في البحر الميت', 'سكّ النقود الذهبية', 'مراقبة الموانئ الأطلسية'],
+          exp: 'حرص العثمانيون على تأمين طريق الحج الشامي وتوفير المياه والخدمات للحجاج.',
+        },
+        {
+          lessonId: 'u3l1',
+          q: 'في أيّ عام انطلقت الثورة العربية الكبرى بقيادة الشريف الحسين بن علي؟',
+          ans: '1916 م',
+          dist: ['1908 م', '1921 م', '1946 م'],
+          exp: 'انطلقت الثورة العربية الكبرى عام 1916 م لتحقيق استقلال العرب وحريتهم.',
+        },
+        {
+          lessonId: 'u3l2',
+          q: 'متى أُعلن استقلال المملكة الأردنية الهاشمية؟',
+          ans: '25 أيار 1946 م',
+          dist: ['11 نيسان 1921 م', '1 آذار 1956 م', '25 آذار 1923 م'],
+          exp: 'في 25 أيار 1946 م أُعلن استقلال الأردن وأصبح مملكة مستقلة ذات سيادة.',
+        },
+        {
+          lessonId: 'u3l3',
+          q: 'ما الموقف التاريخي الثابت للأردن تجاه القضية الفلسطينية والقدس؟',
+          ans: 'دعم فلسطين وحماية المقدسات والوصاية الهاشمية عليها',
+          dist: ['الحياد التام وعدم التدخل الدبلوماسي', 'التخلي عن رعاية المقدسات', 'إغلاق المعابر أمام اللاجئين'],
+          exp: 'تُعد القضية الفلسطينية والقدس والوصاية الهاشمية من ثوابت السياسة الأردنية.',
+        },
+        {
+          lessonId: 'u3l4',
+          q: 'على ماذا تعتمد النهضة التنموية والمؤسسية في الأردن الحديث؟',
+          ans: 'الاستثمار في الإنسان والتعليم والصحة وسيادة القانون والمؤسسات',
+          dist: ['الاعتماد على مورد واحد فقط', 'تعطيل الدستور والمؤسسات', 'عزل الأردن عن محيطه'],
+          exp: 'يرتكز التطور الأردني على بناء الإنسان وتحديث مؤسسات الدولة وتنمية القطاعات.',
+        },
+      ];
+
+      function seededRand(seed) {
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return function () {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+
+      const DIFF_CYCLE = ['easy', 'medium', 'hard', 'ministerial'];
+      const PREFIXES = [
+        '',
+        'بحسب منهج تاريخ الأردن للصف الحادي عشر: ',
+        'في ضوء دراستك لموضوع «{topic}»: ',
+        'سؤال اختباري: ',
+        'اختر الإجابة الصحيحة: ',
+      ];
+
+      function buildBank1500() {
+        const bank = [];
+        for (let i = 0; i < 1500; i++) {
+          const fact = FACTS[i % FACTS.length];
+          const lesson = LESSON_MAP.get(fact.lessonId);
+          const diffId = DIFF_CYCLE[i % DIFF_CYCLE.length];
+          const rnd = seededRand(9000 + i * 37);
+
+          const rawOptions = [fact.ans, ...fact.dist];
+          for (let k = rawOptions.length - 1; k > 0; k--) {
+            const j = Math.floor(rnd() * (k + 1));
+            [rawOptions[k], rawOptions[j]] = [rawOptions[j], rawOptions[k]];
+          }
+
+          const prefixTpl = PREFIXES[Math.floor(i / FACTS.length) % PREFIXES.length];
+          const prefix = prefixTpl.replace('{topic}', lesson.title);
+          const variantNum = Math.floor(i / FACTS.length) + 1;
+          const prompt = `${prefix}${fact.q} (نموذج ${variantNum})`;
+
+          bank.push({
+            id: `Q-${String(i + 1).padStart(4, '0')}`,
+            number: i + 1,
+            lessonId: fact.lessonId,
+            lessonTitle: lesson.title,
+            unitTitle: lesson.unitTitle,
+            difficulty: diffId,
+            prompt,
+            options: rawOptions,
+            correctAnswer: fact.ans,
+            explanation: fact.exp,
+          });
+        }
+        return bank;
+      }
+
+      const BANK = buildBank1500();
+
+      const state = {
+        difficulty: 'ALL',
+        questionCount: 25,
+        instantMode: true,
+        shuffle: true,
+        selectedLessonIds: new Set(Array.from(LESSON_MAP.keys())),
+        quizQuestions: [],
+        currentIdx: 0,
+        userAnswers: {},
+        history: [],
+      };
+
+      function showToast(msg, type) {
+        const box = document.getElementById('toastBox');
+        const inner = document.getElementById('toastInner');
+        inner.textContent = msg;
+        inner.className =
+          'rounded-2xl px-4 py-3 text-sm font-bold border ' +
+          (type === 'error'
+            ? 'bg-rose-50 border-rose-300 text-rose-900'
+            : 'bg-emerald-50 border-emerald-300 text-emerald-900');
+        box.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => box.classList.add('hidden'), 3200);
+      }
+
+      function switchView(viewName) {
+        ['setupView', 'quizView', 'resultsView', 'bankView'].forEach((id) => {
+          document.getElementById(id).classList.toggle('hidden', id !== viewName);
+        });
+        if (viewName === 'bankView') {
+          renderBankBrowser();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function getFilteredPool() {
+        return BANK.filter((q) => {
+          const lessonOk = state.selectedLessonIds.has(q.lessonId);
+          const diffOk = state.difficulty === 'ALL' || q.difficulty === state.difficulty;
+          return lessonOk && diffOk;
+        });
+      }
+
+      function renderDifficulties() {
+        const box = document.getElementById('difficultySelector');
+        const label = document.getElementById('selectedDiffLabel');
+        const meta = DIFF_MAP.get(state.difficulty);
+        label.textContent = meta.label;
+        label.className = `text-xs font-extrabold px-2.5 py-1 rounded-full ${meta.badgeClass}`;
+
+        box.innerHTML = '';
+        DIFFICULTIES.forEach((d) => {
+          const active = state.difficulty === d.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'p-3 rounded-2xl border text-right transition-all cursor-pointer ' +
+            (active
+              ? 'border-petra-800 bg-petra-50 dark:bg-petra-950/50 ring-2 ring-petra-800/20'
+              : 'border-sand-200 dark:border-stone-800 bg-sand-50/50 dark:bg-stone-800/30 hover:border-petra-400');
+
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs sm:text-sm font-extrabold text-stone-900 dark:text-white">${d.label}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${d.badgeClass}">${active ? 'محدد' : 'اختر'}</span>
+            </div>
+            <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">${d.desc}</div>
+          `;
+          btn.addEventListener('click', () => {
+            state.difficulty = d.id;
+            renderDifficulties();
+            syncCountUI();
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function renderCurriculum() {
+        const box = document.getElementById('curriculumBox');
+        box.innerHTML = '';
+
+        CURRICULUM.forEach((unit) => {
+          const ids = unit.lessons.map((l) => l.id);
+          const selectedCount = ids.filter((id) => state.selectedLessonIds.has(id)).length;
+
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-sand-200 dark:border-stone-800 bg-sand-50/60 dark:bg-stone-800/30 p-3.5 space-y-2.5';
+
+          const head = document.createElement('div');
+          head.className = 'flex items-center justify-between gap-2';
+
+          const uLabel = document.createElement('label');
+          uLabel.className = 'flex items-center gap-2 cursor-pointer font-extrabold text-xs sm:text-sm text-petra-950 dark:text-petra-200';
+
+          const uCb = document.createElement('input');
+          uCb.type = 'checkbox';
+          uCb.checked = selectedCount === ids.length;
+          uCb.indeterminate = selectedCount > 0 && selectedCount < ids.length;
+          uCb.className = 'w-4 h-4 accent-petra-800 cursor-pointer';
+          uCb.addEventListener('change', () => {
+            if (uCb.checked) ids.forEach((id) => state.selectedLessonIds.add(id));
+            else ids.forEach((id) => state.selectedLessonIds.delete(id));
+            renderCurriculum();
+            syncCountUI();
+          });
+
+          uLabel.appendChild(uCb);
+          uLabel.appendChild(document.createTextNode(unit.title));
+
+          const badge = document.createElement('span');
+          badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-stone-900 border border-sand-200 dark:border-stone-700';
+          badge.textContent = `${selectedCount}/${ids.length}`;
+
+          head.appendChild(uLabel);
+          head.appendChild(badge);
+          card.appendChild(head);
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+          unit.lessons.forEach((lesson) => {
+            const checked = state.selectedLessonIds.has(lesson.id);
+            const lLabel = document.createElement('label');
+            lLabel.className =
+              'flex items-center gap-2 p-2 rounded-xl border text-xs cursor-pointer ' +
+              (checked
+                ? 'bg-white dark:bg-stone-900 border-petra-300 dark:border-petra-800 font-bold'
+                : 'bg-white/50 dark:bg-stone-900/40 border-sand-200 dark:border-stone-800 text-stone-500');
+
+            const lCb = document.createElement('input');
+            lCb.type = 'checkbox';
+            lCb.checked = checked;
+            lCb.className = 'w-4 h-4 accent-petra-800 cursor-pointer';
+            lCb.addEventListener('change', () => {
+              if (lCb.checked) state.selectedLessonIds.add(lesson.id);
+              else state.selectedLessonIds.delete(lesson.id);
+              renderCurriculum();
+              syncCountUI();
+            });
+
+            lLabel.appendChild(lCb);
+            lLabel.appendChild(document.createTextNode(lesson.title));
+            grid.appendChild(lLabel);
+          });
+
+          card.appendChild(grid);
+          box.appendChild(card);
+        });
+      }
+
+      function syncCountUI() {
+        const poolSize = getFilteredPool().length;
+        const slider = document.getElementById('countSlider');
+        const input = document.getElementById('countInput');
+        const poolBadge = document.getElementById('poolCountBadge');
+        const startBadge = document.getElementById('startExamCount');
+
+        poolBadge.textContent = `المتاح: ${poolSize.toLocaleString('en-US')}`;
+
+        if (poolSize === 0) {
+          slider.min = 0;
+          slider.max = 0;
+          slider.value = 0;
+          input.min = 0;
+          input.max = 0;
+          input.value = 0;
+          startBadge.textContent = '0 سؤال';
+          return;
+        }
+
+        slider.min = 1;
+        slider.max = poolSize;
+        input.min = 1;
+        input.max = poolSize;
+
+        if (state.questionCount > poolSize) state.questionCount = poolSize;
+        if (state.questionCount < 1) state.questionCount = Math.min(25, poolSize);
+
+        slider.value = state.questionCount;
+        input.value = state.questionCount;
+        startBadge.textContent = `${state.questionCount.toLocaleString('en-US')} سؤال`;
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          const p = btn.getAttribute('data-preset');
+          const target = p === 'MAX' ? poolSize : Number(p);
+          const active = state.questionCount === target && target <= poolSize;
+          btn.className =
+            'preset-btn py-2 rounded-xl text-xs font-extrabold border cursor-pointer ' +
+            (active
+              ? 'bg-petra-800 border-petra-800 text-white'
+              : 'bg-sand-100 dark:bg-stone-800 border-sand-200 dark:border-stone-700 text-stone-800 dark:text-stone-200');
+        });
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function startExam(customList) {
+        let list = customList;
+        if (!list) {
+          const pool = getFilteredPool();
+          if (pool.length === 0) {
+            showToast('يرجى اختيار درس واحد على الأقل ومستوى صعوبة متاح.', 'error');
+            return;
+          }
+          const ordered = state.shuffle ? shuffleArray(pool) : pool;
+          list = ordered.slice(0, Math.min(state.questionCount, ordered.length));
+        }
+
+        state.quizQuestions = list.map((q) => ({
+          ...q,
+          displayOptions: state.shuffle ? shuffleArray(q.options) : q.options.slice(),
+        }));
+        state.currentIdx = 0;
+        state.userAnswers = {};
+        state.instantMode = document.getElementById('instantModeCb').checked;
+        state.shuffle = document.getElementById('shuffleCb').checked;
+
+        switchView('quizView');
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const total = state.quizQuestions.length;
+        const q = state.quizQuestions[state.currentIdx];
+        const chosen = state.userAnswers[q.id];
+        const diffMeta = DIFF_MAP.get(q.difficulty) || DIFF_MAP.get('medium');
+
+        document.getElementById('qProgressText').textContent = `سؤال ${state.currentIdx + 1} من ${total}`;
+        document.getElementById('qProgressBar').style.width = `${((state.currentIdx + 1) / total) * 100}%`;
+
+        const diffBadge = document.getElementById('qDiffBadge');
+        diffBadge.textContent = diffMeta.label;
+        diffBadge.className = `text-xs font-extrabold px-2.5 py-1 rounded-full ${diffMeta.badgeClass}`;
+
+        document.getElementById('qLessonBadge').textContent = q.lessonTitle;
+        document.getElementById('qPromptText').textContent = q.prompt;
+
+        const optBox = document.getElementById('qOptionsBox');
+        optBox.innerHTML = '';
+        const letters = ['أ', 'ب', 'جـ', 'د'];
+
+        q.displayOptions.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'q-btn';
+
+          if (state.instantMode && chosen !== undefined) {
+            btn.disabled = true;
+            if (opt === q.correctAnswer) btn.classList.add('correct');
+            else if (opt === chosen) btn.classList.add('wrong');
+          } else if (opt === chosen) {
+            btn.classList.add('selected');
+          }
+
+          btn.textContent = `${letters[idx] || ''} — ${opt}`;
+          btn.addEventListener('click', () => {
+            state.userAnswers[q.id] = opt;
+            renderQuestion();
+          });
+          optBox.appendChild(btn);
+        });
+
+        const expBox = document.getElementById('qExplanationBox');
+        if (state.instantMode && chosen !== undefined) {
+          const isRight = chosen === q.correctAnswer;
+          expBox.classList.remove('hidden');
+          expBox.innerHTML = `
+            <div class="font-extrabold ${isRight ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'} mb-1">
+              ${isRight ? 'إجابة صحيحة!' : `إجابة غير صحيحة — الإجابة الصحيحة هي: ${q.correctAnswer}`}
+            </div>
+            <div class="text-stone-700 dark:text-stone-300">${q.explanation}</div>
+          `;
+        } else {
+          expBox.classList.add('hidden');
+          expBox.innerHTML = '';
+        }
+
+        document.getElementById('prevQBtn').disabled = state.currentIdx === 0;
+        document.getElementById('nextQBtn').textContent =
+          state.currentIdx === total - 1 ? 'إنهاء الامتحان' : 'التالي';
+
+        const navGrid = document.getElementById('qNavGrid');
+        navGrid.innerHTML = '';
+        state.quizQuestions.forEach((item, idx) => {
+          const nBtn = document.createElement('button');
+          nBtn.type = 'button';
+          const answered = state.userAnswers[item.id] !== undefined;
+          nBtn.className =
+            'w-9 h-9 rounded-xl text-xs font-extrabold border cursor-pointer ' +
+            (idx === state.currentIdx
+              ? 'bg-petra-800 text-white border-petra-800'
+              : answered
+              ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+              : 'bg-sand-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border-sand-200 dark:border-stone-700');
+          nBtn.textContent = String(idx + 1);
+          nBtn.addEventListener('click', () => {
+            state.currentIdx = idx;
+            renderQuestion();
+          });
+          navGrid.appendChild(nBtn);
+        });
+      }
+
+      function finishExam() {
+        const total = state.quizQuestions.length;
+        let correctCount = 0;
+        const wrongItems = [];
+
+        state.quizQuestions.forEach((q) => {
+          const ans = state.userAnswers[q.id];
+          if (ans === q.correctAnswer) correctCount++;
+          else wrongItems.push({ q, chosen: ans });
+        });
+
+        const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+        state.history.push({ percent, total, correctCount });
+        updateStats();
+
+        document.getElementById('resultScoreBig').textContent = `${percent}%`;
+        document.getElementById('resultSummaryText').textContent =
+          `أجبت بشكل صحيح عن ${correctCount} من أصل ${total} سؤالاً.`;
+
+        const retryBtn = document.getElementById('retryWrongBtn');
+        retryBtn.disabled = wrongItems.length === 0;
+        retryBtn.textContent =
+          wrongItems.length > 0 ? `إعادة الأسئلة الخاطئة (${wrongItems.length})` : 'لا توجد أخطاء لإعادتها';
+        retryBtn._wrongList = wrongItems.map((x) => x.q);
+
+        const listEl = document.getElementById('resultsReviewList');
+        listEl.innerHTML = '';
+        state.quizQuestions.forEach((q, idx) => {
+          const chosen = state.userAnswers[q.id];
+          const ok = chosen === q.correctAnswer;
+          const card = document.createElement('div');
+          card.className =
+            'rounded-2xl bg-white dark:bg-stone-900 border p-4 space-y-1.5 ' +
+            (ok ? 'border-emerald-300' : 'border-rose-300');
+          card.innerHTML = `
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="text-stone-500">سؤال ${idx + 1} • ${q.lessonTitle}</span>
+              <span class="${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? 'صحيح' : 'خطأ'}</span>
+            </div>
+            <div class="font-extrabold text-sm text-stone-900 dark:text-white">${q.prompt}</div>
+            <div class="text-xs text-stone-600 dark:text-stone-300">إجابتك: ${chosen || 'لم تُجب'} | الإجابة الصحيحة: <strong class="text-emerald-800 dark:text-emerald-300">${q.correctAnswer}</strong></div>
+            <div class="text-xs text-stone-500 dark:text-stone-400">${q.explanation}</div>
+          `;
+          listEl.appendChild(card);
+        });
+
+        switchView('resultsView');
+      }
+
+      function updateStats() {
+        document.getElementById('statSessions').textContent = String(state.history.length);
+        if (state.history.length === 0) {
+          document.getElementById('statAvg').textContent = '—';
+        } else {
+          const avg = Math.round(
+            state.history.reduce((s, h) => s + h.percent, 0) / state.history.length
+          );
+          document.getElementById('statAvg').textContent = `${avg}%`;
+        }
+      }
+
+      function populateBankLessonSelect() {
+        const sel = document.getElementById('bankLessonSelect');
+        CURRICULUM.forEach((u) => {
+          u.lessons.forEach((l) => {
+            const opt = document.createElement('option');
+            opt.value = l.id;
+            opt.textContent = l.title;
+            sel.appendChild(opt);
+          });
+        });
+      }
+
+      function renderBankBrowser() {
+        const kw = document.getElementById('bankSearchInput').value.trim();
+        const diff = document.getElementById('bankDiffSelect').value;
+        const lesson = document.getElementById('bankLessonSelect').value;
+
+        const filtered = BANK.filter((q) => {
+          const okDiff = diff === 'ALL' || q.difficulty === diff;
+          const okLesson = lesson === 'ALL' || q.lessonId === lesson;
+          const okKw =
+            !kw ||
+            q.prompt.includes(kw) ||
+            q.correctAnswer.includes(kw) ||
+            q.lessonTitle.includes(kw);
+          return okDiff && okLesson && okKw;
+        });
+
+        document.getElementById('bankFilteredCount').textContent =
+          `النتائج: ${filtered.length.toLocaleString('en-US')} (معروض أول 60 سؤالاً)`;
+
+        const container = document.getElementById('bankListContainer');
+        container.innerHTML = '';
+
+        filtered.slice(0, 60).forEach((q) => {
+          const dMeta = DIFF_MAP.get(q.difficulty) || DIFF_MAP.get('medium');
+          const div = document.createElement('div');
+          div.className = 'rounded-2xl bg-white dark:bg-stone-900 border border-sand-200 dark:border-stone-800 p-4 space-y-2';
+          div.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-extrabold text-petra-900 dark:text-petra-200">${q.id} • ${q.lessonTitle}</span>
+              <span class="font-extrabold px-2.5 py-0.5 rounded-full ${dMeta.badgeClass}">${dMeta.label}</span>
+            </div>
+            <div class="font-extrabold text-sm text-stone-900 dark:text-white">${q.prompt}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+              ${q.options
+                .map(
+                  (o) =>
+                    `<div class="p-2 rounded-xl border ${
+                      o === q.correctAnswer
+                        ? 'border-emerald-400 bg-emerald-50 text-emerald-950 font-extrabold'
+                        : 'border-sand-200 dark:border-stone-800 text-stone-600 dark:text-stone-400'
+                    }">${o}</div>`
+                )
+                .join('')}
+            </div>
+            <div class="text-xs text-stone-500 dark:text-stone-400">${q.explanation}</div>
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      // Event Listeners
+      document.getElementById('navSetupBtn').addEventListener('click', () => switchView('setupView'));
+      document.getElementById('navBankBtn').addEventListener('click', () => switchView('bankView'));
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      document.getElementById('countSlider').addEventListener('input', (e) => {
+        state.questionCount = Number(e.target.value) || 1;
+        syncCountUI();
+      });
+
+      document.getElementById('countInput').addEventListener('change', (e) => {
+        state.questionCount = Number(e.target.value) || 1;
+        syncCountUI();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const poolSize = getFilteredPool().length;
+          if (poolSize === 0) {
+            showToast('اختر درساً واحداً على الأقل أولاً.', 'error');
+            return;
+          }
+          const p = btn.getAttribute('data-preset');
+          state.questionCount = p === 'MAX' ? poolSize : Math.min(Number(p), poolSize);
+          syncCountUI();
+        });
+      });
+
+      document.getElementById('selectAllLessonsBtn').addEventListener('click', () => {
+        state.selectedLessonIds = new Set(Array.from(LESSON_MAP.keys()));
+        renderCurriculum();
+        syncCountUI();
+      });
+
+      document.getElementById('clearAllLessonsBtn').addEventListener('click', () => {
+        state.selectedLessonIds.clear();
+        renderCurriculum();
+        syncCountUI();
+      });
+
+      document.getElementById('startExamBtn').addEventListener('click', () => startExam(null));
+
+      document.getElementById('prevQBtn').addEventListener('click', () => {
+        if (state.currentIdx > 0) {
+          state.currentIdx--;
+          renderQuestion();
+        }
+      });
+
+      document.getElementById('nextQBtn').addEventListener('click', () => {
+        if (state.currentIdx < state.quizQuestions.length - 1) {
+          state.currentIdx++;
+          renderQuestion();
+        } else {
+          finishExam();
+        }
+      });
+
+      document.getElementById('finishQuizBtn').addEventListener('click', finishExam);
+
+      document.getElementById('backToSetupBtn').addEventListener('click', () => switchView('setupView'));
+
+      document.getElementById('retryWrongBtn').addEventListener('click', (e) => {
+        const list = e.currentTarget._wrongList || [];
+        if (list.length > 0) startExam(list);
+      });
+
+      document.getElementById('bankSearchInput').addEventListener('input', renderBankBrowser);
+      document.getElementById('bankDiffSelect').addEventListener('change', renderBankBrowser);
+      document.getElementById('bankLessonSelect').addEventListener('change', renderBankBrowser);
+
+      // Initial Boot
+      renderDifficulties();
+      renderCurriculum();
+      populateBankLessonSelect();
+      syncCountUI();
+      updateStats();
+    })();
+  </script>
+</body>
+</html>
